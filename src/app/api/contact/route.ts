@@ -2,7 +2,6 @@ export async function POST(req: Request) {
   try {
     const data = await req.json()
 
-    // Проверка honeypot и токена
     if (
       data.hiddenField ||
       typeof data.token !== "string" ||
@@ -11,12 +10,10 @@ export async function POST(req: Request) {
       return new Response("Bot detected or invalid token", { status: 400 })
     }
 
-    // Проверка имени
     if (typeof data.name !== "string" || data.name.trim().length < 2) {
       return new Response("Invalid name", { status: 400 })
     }
 
-    // Проверка телефона
     if (
       typeof data.phone !== "string" ||
       !data.phone.startsWith("+7") ||

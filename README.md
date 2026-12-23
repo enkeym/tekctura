@@ -1,40 +1,28 @@
-# Tekctura
+# Tekctura · Media design studio
 
-Интерактивный сайт студии с портфолио проектов, галереями и мультимедийными компонентами.
+A Russian-language studio portfolio with two ways to browse the work: a full-screen project slider and a gallery filtered by category. Each project can combine photographs and video in a single sequence.
 
-**[Live demo](https://tekctura.vercel.app)**
+**Next.js 15 · React 19 · TypeScript · SCSS Modules · Framer Motion**
 
-## Возможности
+## Explore the interface
 
-- Слайдер проектов с собственной логикой навигации.
-- Галерея с изображениями и видео.
-- Модальные окна и переиспользуемые UI-компоненты.
-- Анимации, форма обратной связи и адаптивный интерфейс.
+1. Browse projects with the mouse wheel, arrow keys or a swipe. The [navigation hook](src/components/slider/lib/useSliderNavigation.ts) handles these inputs.
+2. Open a project to step through its media. The [slider components](src/components/slider/) render the active item and position indicators.
+3. Select the scrolling header to open the [gallery](src/components/gallery/). Both views use the same [project records](src/components/gallery/data/index.ts).
 
-## Стек
+## Run locally
 
-Next.js · React · TypeScript · SCSS Modules · Framer Motion
+Use Node.js 20 and pnpm 10.
 
-## Архитектура
-
-- `src/app/` — страницы и серверный обработчик формы.
-- `src/components/slider/` — слайдер и навигация.
-- `src/components/gallery/` — галерея и модели данных.
-- `src/components/ui/` — модальные окна и мультимедийные компоненты.
-
-## Локальный запуск
-
-```bash
+```sh
 pnpm install
 pnpm dev
 ```
 
-Откройте http://localhost:3000. Для формы обратной связи настройте серверные переменные `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` в локальном `.env.local`. Не коммитьте реальные значения.
+Open [localhost:3000](http://localhost:3000). The gallery works without external services.
 
-## Сборка
+For the contact form, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env.local` and restart the development server. The [contact route](src/app/api/contact/route.ts) checks the name and phone number before forwarding the request to Telegram.
 
-```bash
-pnpm build
-```
+## Production build
 
-Проект использует Next.js App Router; для production необходима поддержка серверного обработчика формы.
+Run `pnpm build` followed by `pnpm start`. The contact form requires a server runtime. Before deploying a new instance, configure the [footer links](src/components/footer/) and check the domain and social preview image in the [page metadata](src/app/layout.tsx).

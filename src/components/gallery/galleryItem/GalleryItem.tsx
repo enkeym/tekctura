@@ -1,4 +1,3 @@
-// galleryItem/GalleryItem.tsx
 import { MediaRenderer } from "@/components/ui/media/mediaRender/MediaRenderer"
 import { motion } from "framer-motion"
 import { useInView } from "react-intersection-observer"

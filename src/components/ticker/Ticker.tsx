@@ -31,7 +31,6 @@ export const Ticker = () => {
   const loopRef = useRef<HTMLDivElement>(null)
   const [loopWidth, setLoopWidth] = useState(0)
 
-  //Модальное окно для галереи
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [activeSlide, setActiveSlide] = useState<number | null>(null)
   const handleOpen = () => setIsOpen(true)
@@ -43,7 +42,7 @@ export const Ticker = () => {
     }
   }
 
-  // Сохраняем текущую скорость отдельно
+  // Keep the current speed in a ref so hover can pause and resume the ticker.
   const defaultVelocity = 90
   const velocityRef = useRef(defaultVelocity)
 
