@@ -14,7 +14,7 @@ interface MediaRendererProps {
 }
 
 export const MediaRenderer = memo(
-  ({ src, alt, kind, className, priority = false }: MediaRendererProps) => {
+  function MediaRenderer({ src, alt, kind, className, priority = false }: MediaRendererProps) {
     const { ref, inView } = useInView({
       triggerOnce: true,
       threshold: 0.1,

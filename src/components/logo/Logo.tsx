@@ -86,7 +86,7 @@ export const Logo = () => {
     }
   }, [hovered, inView])
 
-  const renderLayer = (color: string, controls: any) => (
+  const renderLayer = (color: string, controls: ReturnType<typeof useAnimation>) => (
     <>
       <motion.path
         d={d1}
